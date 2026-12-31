@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ORBIT-DOOM | Powered by TIMOTHY45</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #05050a;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    .font-orbit {
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    #fireworksCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .glass {
+      background: rgba(15, 18, 35, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(251, 191, 36, 0.2);
+    }
+
+    .gold-glow {
+      box-shadow: 0 0 25px rgba(251, 191, 36, 0.25);
+    }
+
+    .cyan-glow {
+      box-shadow: 0 0 25px rgba(34, 211, 238, 0.25);
+    }
+
+    .page-section {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(90deg, #f59e0b, #ef4444);
+      color: #000;
+      font-weight: 700;
+    }
+
+    .terminal {
+      font-family: 'Courier New', monospace;
+      background: #020307;
+      border: 1px solid rgba(34, 211, 238, 0.35);
+    }
+  </style>
+</head>
+<body class="min-h-screen relative">
+
+  <!-- Background Fireworks -->
+  <canvas id="fireworksCanvas"></canvas>
+
+  <!-- Content Wrapper -->
+  <div class="relative z-10 flex flex-col min-h-screen">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-50 glass border-b border-amber-500/20">
+      <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 cursor-pointer" onclick="showPage('home')">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 via-orange-500 to-rose-600 flex items-center justify-center gold-glow">
+            <i class="fa-solid fa-orbit text-black text-xl"></i>
+          </div>
+          <div>
+            <h1 class="font-orbit font-black text-lg tracking-wider bg-gradient-to-r from-amber-300 via-yellow-400 to-cyan-300 bg-clip-text text-transparent">
+              ORBIT-DOOM
+            </h1>
+            <p class="text-[10px] tracking-[0.2em] text-amber-300/80 uppercase">Powered by TIMOTHY45</p>
+          </div>
+        </div>
+
+        <nav class="flex flex-wrap items-center gap-1.5 text-xs sm:text-sm">
+          <button onclick="showPage('home')" class="nav-btn active px-3 py-1.5 rounded-lg transition hover:bg-white/10" data-page="home">Nyumbani</button>
+          <button onclick="showPage('pair')" class="nav-btn px-3 py-1.5 rounded-lg transition hover:bg-white/10" data-page="pair">Ku-Pair</button>
+          <button onclick="showPage('deploy')" class="nav-btn px-3 py-1.5 rounded-lg transition hover:bg-white/10" data-page="deploy">Deploy</button>
+          <button onclick="showPage('panel')" class="nav-btn px-3 py-1.5 rounded-lg transition hover:bg-white/10" data-page="panel">Nunua Panel</button>
+          <button onclick="showPage('account')" class="nav-btn px-3 py-1.5 rounded-lg transition hover:bg-white/10" data-page="account">Akaunti</button>
+          <button onclick="showPage('support')" class="nav-btn px-3 py-1.5 rounded-lg transition hover:bg-white/10" data-page="support">Support</button>
+          <button onclick="showPage('assistant')" class="nav-btn px-3 py-1.5 rounded-lg transition hover:bg-white/10" data-page="assistant">Assistance</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-8">
+
+      <!-- 1. HOME PAGE -->
+      <section id="page-home" class="page-section active">
+        <!-- New Year Banner -->
+        <div class="text-center mb-8">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-semibold mb-4">
+            <i class="fa-solid fa-sparkles"></i>
+            MSIMU WA KUVUKA MWAKA MPYA 2027 🎆
+          </div>
+          <h2 class="font-orbit text-3xl sm:text-5xl md:text-6xl font-black tracking-tight mb-3">
+            <span class="bg-gradient-to-r from-amber-200 via-yellow-400 to-rose-500 bg-clip-text text-transparent">ORBIT-DOOM</span>
+          </h2>
+          <p class="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto">
+            Mfumo wa kisasa wa ku-deploy na kusimamia WhatsApp Bot kwa kasi ya juu. <strong class="text-amber-300">Powered by TIMOTHY45</strong> — Imebaki muda mfupi tu kuingia <strong>2027</strong>!
+          </p>
+        </div>
+
+        <!-- Countdown Timer to 2027 -->
+        <div class="glass rounded-2xl p-6 sm:p-8 mb-8 gold-glow max-w-4xl mx-auto">
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-2 mb-5">
+            <h3 class="font-orbit text-sm sm:text-base tracking-widest text-amber-300 uppercase">
+              <i class="fa-regular fa-clock mr-2"></i> Muda Uliobaki Kuingia 2027
+            </h3>
+            <span id="liveDate" class="text-xs sm:text-sm text-cyan-300 font-medium"></span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+            <div class="bg-black/50 border border-amber-500/30 rounded-xl p-4">
+              <div id="cd-days" class="font-orbit text-3xl sm:text-5xl font-black text-amber-400">00</div>
+              <div class="text-xs uppercase tracking-widest text-slate-400 mt-1">Siku</div>
+            </div>
+            <div class="bg-black/50 border border-cyan-500/30 rounded-xl p-4">
+              <div id="cd-hours" class="font-orbit text-3xl sm:text-5xl font-black text-cyan-400">00</div>
+              <div class="text-xs uppercase tracking-widest text-slate-400 mt-1">Masaa</div>
+            </div>
+            <div class="bg-black/50 border border-purple-500/30 rounded-xl p-4">
+              <div id="cd-minutes" class="font-orbit text-3xl sm:text-5xl font-black text-purple-400">00</div>
+              <div class="text-xs uppercase tracking-widest text-slate-400 mt-1">Dakika</div>
+            </div>
+            <div class="bg-black/50 border border-rose-500/30 rounded-xl p-4">
+              <div id="cd-seconds" class="font-orbit text-3xl sm:text-5xl font-black text-rose-400">00</div>
+              <div class="text-xs uppercase tracking-widest text-slate-400 mt-1">Sekunde</div>
+            </div>
+          </div>
+          <p id="newYearMessage" class="text-center text-amber-300 font-semibold mt-4 text-sm"></p>
+        </div>
+
+        <!-- Mini Calendar (December 2026 / January 2027) -->
+        <div class="glass rounded-2xl p-6 mb-8 max-w-4xl mx-auto">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-orbit text-sm sm:text-base text-cyan-300">
+              <i class="fa-regular fa-calendar-days mr-2"></i> Kalenda ya Mwezi Huu
+            </h3>
+            <span id="calendarMonthLabel" class="text-xs font-bold px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 uppercase"></span>
+          </div>
+          <div class="grid grid-cols-7 gap-2 text-center text-xs font-semibold text-slate-400 mb-2">
+            <div>Jumapili</div><div>Jumatatu</div><div>Jumanne</div><div>Jumatano</div><div>Alhamisi</div><div>Ijumaa</div><div>Jumamosi</div>
+          </div>
+          <div id="calendarGrid" class="grid grid-cols-7 gap-2 text-center text-sm"></div>
+        </div>
+
+        <!-- Main Action Buttons -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto mb-8">
+          <button onclick="showPage('pair')" class="glass p-5 rounded-2xl hover:border-amber-400 transition text-left group">
+            <i class="fa-solid fa-link text-2xl text-amber-400 mb-2 group-hover:scale-110 transition"></i>
+            <h4 class="font-bold text-lg">Ku-Pair Bot</h4>
+            <p class="text-xs text-slate-400">Tengeneza Pairing Code ya ORBIT-DOOM kwa sekunde chache.</p>
+          </button>
+          <button onclick="showPage('account')" class="glass p-5 rounded-2xl hover:border-cyan-400 transition text-left group">
+            <i class="fa-solid fa-user-plus text-2xl text-cyan-400 mb-2 group-hover:scale-110 transition"></i>
+            <h4 class="font-bold text-lg">Fungua Akaunti</h4>
+            <p class="text-xs text-slate-400">Sajili akaunti yako ili kudhibiti bot zako zote.</p>
+          </button>
+          <button onclick="showPage('deploy')" class="glass p-5 rounded-2xl hover:border-rose-400 transition text-left group">
+            <i class="fa-solid fa-rocket text-2xl text-rose-400 mb-2 group-hover:scale-110 transition"></i>
+            <h4 class="font-bold text-lg">Deploy Bot</h4>
+            <p class="text-xs text-slate-400">Weka bot yako hewani 24/7 kwenye seva zetu.</p>
+          </button>
+        </div>
+
+        <!-- Social & Community Links -->
+        <div class="flex flex-wrap justify-center gap-3">
+          <a href="https://whatsapp.com/channel/0029VbA2J0Y35fM4UYI9Pf13" target="_blank" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm flex items-center gap-2 transition">
+            <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp Channel
+          </a>
+          <a href="https://wa.me/260767063077?text=Habari%20TIMOTHY45,%20naomba%20link%20ya%20WhatsApp%20Group%20la%20ORBIT-DOOM" target="_blank" class="px-5 py-2.5 rounded-xl bg-green-700 hover:bg-green-600 text-white font-semibold text-sm flex items-center gap-2 transition">
+            <i class="fa-solid fa-users text-base"></i> WhatsApp Group
+          </a>
+          <a href="https://t.me/+260767063077" target="_blank" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-sm flex items-center gap-2 transition">
+            <i class="fa-brands fa-telegram text-lg"></i> Telegram Support
+          </a>
+        </div>
+      </section>
+
+      <!-- 2. PAIR PAGE -->
+      <section id="page-pair" class="page-section">
+        <div class="max-w-lg mx-auto glass rounded-2xl p-6 sm:p-8 cyan-glow">
+          <h2 class="font-orbit text-2xl font-bold text-cyan-300 mb-2">
+            <i class="fa-solid fa-link mr-2"></i> Pairing Code — ORBIT-DOOM
+          </h2>
+          <p class="text-sm text-slate-300 mb-6">Weka namba yako ya WhatsApp ikiwa na code ya nchi (mfano: <code class="text-amber-300">260767063077</code>) ili kupata Pairing Code.</p>
+
+          <label class="block text-xs text-slate-400 uppercase mb-2">Namba ya WhatsApp</label>
+          <input id="pairPhone" type="text" placeholder="260767063077" class="w-full px-4 py-3 rounded-xl bg-black/60 border border-slate-700 focus:border-cyan-400 outline-none text-white mb-4" />
+
+          <button onclick="generatePairCode()" class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:opacity-90 font-bold text-black transition">
+            Tengeneza Pairing Code
+          </button>
+
+          <div id="pairResult" class="hidden mt-6 p-4 rounded-xl bg-black/70 border border-amber-400/50 text-center">
+            <p class="text-xs text-slate-400 mb-1">CODE YAKO YA KU-PAIR:</p>
+            <div id="pairCodeText" class="font-orbit text-3xl font-black tracking-widest text-amber-400 mb-3"></div>
+            <button onclick="copyPairCode()" class="px-4 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-semibold hover:bg-amber-500/30">
+              <i class="fa-regular fa-copy mr-1"></i> Copy Code
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. DEPLOY PAGE -->
+      <section id="page-deploy" class="page-section">
+        <div class="max-w-3xl mx-auto glass rounded-2xl p-6 sm:p-8">
+          <h2 class="font-orbit text-2xl font-bold text-rose-400 mb-2">
+            <i class="fa-solid fa-rocket mr-2"></i> Deploy ORBIT-DOOM Bot
+          </h2>
+          <p class="text-sm text-slate-300 mb-6">Jaza taarifa za bot yako hapa chini ili kuiweka hewani kupitia seva za <strong>TIMOTHY45</strong>.</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Jina la Bot</label>
+              <input id="deployBotName" type="text" value="ORBIT-DOOM" class="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-slate-700 text-white outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Namba ya Owner</label>
+              <input id="deployOwner" type="text" value="260767063077" class="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-slate-700 text-white outline-none" />
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label class="block text-xs text-slate-400 mb-1">Session ID / Pairing ID</label>
+            <input id="deploySession" type="text" placeholder="ORBIT-DOOM~xxxxx" class="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-slate-700 text-white outline-none" />
+          </div>
+
+          <button onclick="startDeploy()" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-rose-600 font-bold text-black hover:opacity-90 transition mb-6">
+            <i class="fa-solid fa-play mr-2"></i> Anza Ku-Deploy Sasa
+          </button>
+
+          <div class="terminal rounded-xl p-4 h-56 overflow-y-auto text-xs text-emerald-400 space-y-1" id="deployTerminal">
+            <div>[SYSTEM] ORBIT-DOOM Deployment Engine v2027 Ready...</div>
+            <div>[SYSTEM] Powered by TIMOTHY45 Cloud Server.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. NUNUA PANEL PAGE -->
+      <section id="page-panel" class="page-section">
+        <div class="text-center mb-8">
+          <h2 class="font-orbit text-3xl font-bold text-amber-300 mb-2">Nunua Panel ya Bot</h2>
+          <p class="text-sm text-slate-300">Chagua kifurushi cha Pterodactyl Panel kinachokufaa. Malipo yanathibitishwa moja kwa moja na <strong>TIMOTHY45</strong>.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="glass rounded-2xl p-6 flex flex-col">
+            <span class="text-xs font-bold text-cyan-300 uppercase mb-1">Starter</span>
+            <h3 class="font-orbit text-2xl font-black mb-2">1GB RAM</h3>
+            <p class="text-3xl font-bold text-amber-400 mb-4">$1.5 <span class="text-xs text-slate-400">/ mwezi</span></p>
+            <ul class="text-sm text-slate-300 space-y-2 mb-6 flex-1">
+              <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i> Bot 1 ya WhatsApp</li>
+              <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i> Uptime 24/7</li>
+              <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i> Support ya haraka</li>
+            </ul>
+            <a href="https://wa.me/260767063077?text=Habari%20TIMOTHY45,%20nataka%20kununua%20Panel%20ya%201GB%20RAM%20kwa%20ORBIT-DOOM" target="_blank" class="text-center py-2.5 rounded-xl bg-cyan-500 text-black font-bold hover:bg-cyan-400 transition">Agiza Sasa</a>
+          </div>
+
+          <div class="glass rounded-2xl p-6 border-amber-400/70 gold-glow flex flex-col">
+            <span class="text-xs font-bold text-amber-300 uppercase mb-1">Popular ⭐</span>
+            <h3 class="font-orbit text-2xl font-black mb-2">3GB RAM</h3>
+            <p class="text-3xl font-bold text-amber-400 mb-4">$3.5 <span class="text-xs text-slate-400">/ mwezi</span></p>
+            <ul class="text-sm text-slate-300 space-y-2 mb-6 flex-1">
+              <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i> Hadi Bot 3</li>
+              <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i> Kasi ya Juu & Anti-Crash</li>
+              <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i> Auto-Restart 24/7</li>
+            </ul>
+            <a href="https://wa.me/260767063077?text=Habari%20TIMOTHY45,%20nataka%20kununua%20Panel%20ya%203GB%20RAM%20kwa%20ORBIT-DOOM" target="_blank" class="text-center py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-black font-bold hover:opacity-90 transition">Agiza Sasa</a>
+          </div>
+
+          <div class="glass rounded-2xl p-6 flex flex-col">
+            <span class="text-xs font-bold text-rose-400 uppercase mb-1">Unlimited Pro</span>
+            <h3 class="font-orbit text-2xl font-black mb-2">UNLIMITED</h3>
+            <p class="text-3xl font-bold text-amber-400 mb-4">$7.0 <span class="text-xs text-slate-400">/ mwezi</span></p>
+            <ul class="text-sm text-slate-300 space-y-2 mb-6 flex-1">
+              <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i> Bot Nyingi Unavyotaka</li>
+              <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i> RAM & CPU Haina Kikomo</li>
+              <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i> Msaada wa VIP Moja kwa Moja</li>
+            </ul>
+            <a href="https://wa.me/260767063077?text=Habari%20TIMOTHY45,%20nataka%20kununua%20Panel%20ya%20UNLIMITED%20kwa%20ORBIT-DOOM" target="_blank" class="text-center py-2.5 rounded-xl bg-rose-500 text-white font-bold hover:bg-rose-400 transition">Agiza Sasa</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. ACCOUNT PAGE -->
+      <section id="page-account" class="page-section">
+        <div class="max-w-md mx-auto glass rounded-2xl p-6 sm:p-8">
+          <h2 class="font-orbit text-2xl font-bold text-amber-300 mb-4">
+            <i class="fa-solid fa-user-shield mr-2"></i> Fungua Akaunti
+          </h2>
+          <form onsubmit="createAccount(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Jina Kamili</label>
+              <input id="accName" required type="text" placeholder="Mfano: Timothy45" class="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-slate-700 text-white outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Email</label>
+              <input id="accEmail" required type="email" placeholder="jina@email.com" class="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-slate-700 text-white outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Neno la Siri</label>
+              <input id="accPass" required type="password" placeholder="********" class="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-slate-700 text-white outline-none" />
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-black font-bold hover:opacity-90 transition">
+              Sajili Akaunti
+            </button>
+          </form>
+          <p id="accStatus" class="text-center text-sm text-emerald-400 mt-4 font-medium"></p>
+        </div>
+      </section>
+
+      <!-- 6. SUPPORT PAGE -->
+      <section id="page-support" class="page-section">
+        <div class="max-w-3xl mx-auto glass rounded-2xl p-6 sm:p-8 text-center">
+          <h2 class="font-orbit text-3xl font-bold text-cyan-300 mb-2">Support — Mtoa Huduma</h2>
+          <p class="text-sm text-slate-300 mb-6">Wasiliana moja kwa moja na Owner wa <strong>ORBIT-DOOM</strong> kwa msaada wa kiufundi, kununua panel, au maswali yoyote.</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+            <a href="https://wa.me/260767063077?text=Habari%20TIMOTHY45,%20nahitaji%20msaada%20kuhusu%20ORBIT-DOOM" target="_blank" class="p-5 rounded-2xl bg-emerald-600/20 border border-emerald-500/40 hover:bg-emerald-600/30 transition">
+              <i class="fa-brands fa-whatsapp text-4xl text-emerald-400 mb-2"></i>
+              <h3 class="font-bold text-lg">Ongea na Owner (WhatsApp)</h3>
+              <p class="text-xs text-slate-300 mt-1">+260767063077</p>
+            </a>
+            <a href="https://t.me/+260767063077" target="_blank" class="p-5 rounded-2xl bg-sky-600/20 border border-sky-500/40 hover:bg-sky-600/30 transition">
+              <i class="fa-brands fa-telegram text-4xl text-sky-400 mb-2"></i>
+              <h3 class="font-bold text-lg">Telegram Support</h3>
+              <p class="text-xs text-slate-300 mt-1">Msaada wa haraka 24/7</p>
+            </a>
+            <a href="https://whatsapp.com/channel/0029VbA2J0Y35fM4UYI9Pf13" target="_blank" class="p-5 rounded-2xl bg-green-700/20 border border-green-500/40 hover:bg-green-700/30 transition">
+              <i class="fa-solid fa-bullhorn text-3xl text-green-400 mb-2"></i>
+              <h3 class="font-bold text-lg">WhatsApp Channel</h3>
+              <p class="text-xs text-slate-300 mt-1">Pata updates mpya za 2027</p>
+            </a>
+            <a href="https://wa.me/260767063077?text=Habari%20TIMOTHY45,%20naomba%20kujiunga%20kwenye%20WhatsApp%20Group" target="_blank" class="p-5 rounded-2xl bg-amber-600/20 border border-amber-500/40 hover:bg-amber-600/30 transition">
+              <i class="fa-solid fa-users text-3xl text-amber-400 mb-2"></i>
+              <h3 class="font-bold text-lg">WhatsApp Group</h3>
+              <p class="text-xs text-slate-300 mt-1">Jiunge na jamii ya ORBIT-DOOM</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. ASSISTANCE PAGE -->
+      <section id="page-assistant" class="page-section">
+        <div class="max-w-2xl mx-auto glass rounded-2xl p-6">
+          <h2 class="font-orbit text-2xl font-bold text-amber-300 mb-2">
+            <i class="fa-solid fa-robot mr-2"></i> Assistance — Msaidizi wa ORBIT-DOOM
+          </h2>
+          <p class="text-xs text-slate-400 mb-4">Uliza swali lolote kuhusu ku-pair, ku-deploy, panel, au namba ya owner.</p>
+
+          <div id="chatBox" class="h-64 overflow-y-auto bg-black/50 border border-slate-700 rounded-xl p-4 space-y-3 mb-4 text-sm">
+            <div class="bg-slate-800/80 p-3 rounded-xl max-w-[85%]">
+              <strong>ORBIT Assistant:</strong> Habari! Karibu kwenye <strong>ORBIT-DOOM</strong>. Nikusaidie nini leo? Unaweza kuuliza kuhusu <em>pair</em>, <em>deploy</em>, <em>panel</em>, au <em>owner</em>.
+            </div>
+          </div>
+
+          <div class="flex gap-2">
+            <input id="chatInput" type="text" placeholder="Andika swali lako hapa..." onkeydown="if(event.key==='Enter') sendChat()" class="flex-1 px-4 py-2.5 rounded-xl bg-black/60 border border-slate-700 text-white outline-none" />
+            <button onclick="sendChat()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-bold">
+              Tuma
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="glass border-t border-amber-500/20 py-4 text-center text-xs text-slate-400">
+      <p>© 2026 - 2027 <strong class="text-amber-300">ORBIT-DOOM</strong> | POWERED BY <strong class="text-cyan-300">TIMOTHY45</strong></p>
+      <p class="mt-1">Owner: +260767063077 • Heri ya Mwaka Mpya 2027! 🎆</p>
+    </footer>
+  </div>
+
+  <script>
+    // Navigation
+    function showPage(pageId) {
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById('page-' + pageId).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.page === pageId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // New Year 2027 Countdown
+    function updateCountdown() {
+      const target = new Date('January 1, 2027 00:00:00').getTime();
+      const now = new Date().getTime();
+      const diff = target - now;
+
+      const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' };
+      document.getElementById('liveDate').innerText = new Date().toLocaleString('sw-TZ', options);
+
+      if (diff <= 0) {
+        document.getElementById('cd-days').innerText = '00';
+        document.getElementById('cd-hours').innerText = '00';
+        document.getElementById('cd-minutes').innerText = '00';
+        document.getElementById('cd-seconds').innerText = '00';
+        document.getElementById('newYearMessage').innerText = '🎉 HERI YA MWAKA MPYA 2027! KARIBU ORBIT-DOOM! 🎆';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById('cd-days').innerText = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').innerText = String(hours).padStart(2, '0');
+      document.getElementById('cd-minutes').innerText = String(minutes).padStart(2, '0');
+      document.getElementById('cd-seconds').innerText = String(seconds).padStart(2, '0');
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // Dynamic Calendar
+    function renderCalendar() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = now.getMonth();
+      const today = now.getDate();
+
+      const monthNames = ['Januari','Februari','Machi','Aprili','Mei','Juni','Julai','Agosti','Septemba','Oktoba','Novemba','Desemba'];
+      document.getElementById('calendarMonthLabel').innerText = `${monthNames[month]} ${year}`;
+
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const grid = document.getElementById('calendarGrid');
+      grid.innerHTML = '';
+
+      for (let i = 0; i < firstDay; i++) {
+        grid.innerHTML += `<div></div>`;
+      }
+      for (let d = 1; d <= daysInMonth; d++) {
+        const isToday = d === today;
+        grid.innerHTML += `<div class="py-1.5 rounded-lg ${isToday ? 'bg-gradient-to-r from-amber-400 to-rose-500 text-black font-black shadow-lg' : 'bg-white/5 text-slate-200'}">${d}</div>`;
+      }
+    }
+    renderCalendar();
+
+    // Pairing Code Generator
+    function generatePairCode() {
+      const phone = document.getElementById('pairPhone').value.trim();
+      if (!phone || phone.length < 9) {
+        alert('Tafadhali weka namba sahihi ya WhatsApp (mfano: 260767063077)');
+        return;
+      }
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let code = '';
+      for (let i = 0; i < 8; i++) {
+        if (i === 4) code += '-';
+        code += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      document.getElementById('pairCodeText').innerText = code;
+      document.getElementById('pairResult').classList.remove('hidden');
+    }
+
+    function copyPairCode() {
+      const code = document.getElementById('pairCodeText').innerText;
+      navigator.clipboard.writeText(code);
+      alert('Code ime-copiwa: ' + code);
+    }
+
+    // Deploy Terminal Simulation
+    function startDeploy() {
+      const botName = document.getElementById('deployBotName').value || 'ORBIT-DOOM';
+      const owner = document.getElementById('deployOwner').value || '260767063077';
+      const term = document.getElementById('deployTerminal');
+      term.innerHTML = '';
+
+      const logs = [
+        `[INFO] Inaanza deployment ya ${botName}...`,
+        `[INFO] Owner imethibitishwa: +${owner}`,
+        `[OK] Inapakua modules za ORBIT-DOOM v2027...`,
+        `[OK] Inasakinisha dependencies (Node.js & Baileys)...`,
+        `[OK] Inapakia Session ID kwenye seva ya TIMOTHY45...`,
+        `[SUCCESS] ${botName} IKO HEWANI (ONLINE 24/7)! 🚀`
+      ];
+
+      logs.forEach((line, idx) => {
+        setTimeout(() => {
+          const div = document.createElement('div');
+          div.textContent = line;
+          term.appendChild(div);
+          term.scrollTop = term.scrollHeight;
+        }, idx * 700);
+      });
+    }
+
+    // Create Account
+    function createAccount(e) {
+      e.preventDefault();
+      const name = document.getElementById('accName').value;
+      document.getElementById('accStatus').innerText = `Hongera ${name}! Akaunti yako ya ORBIT-DOOM imefunguliwa kikamilifu.`;
+    }
+
+    // AI Assistant Chat
+    function sendChat() {
+      const input = document.getElementById('chatInput');
+      const msg = input.value.trim();
+      if (!msg) return;
+
+      const box = document.getElementById('chatBox');
+      box.innerHTML += `<div class="bg-amber-500/20 border border-amber-500/40 p-3 rounded-xl max-w-[85%] ml-auto text-right"><strong>Wewe:</strong> ${msg}</div>`;
+      input.value = '';
+
+      let reply = 'Asante kwa swali lako! Kwa msaada zaidi, wasiliana na Owner TIMOTHY45 kupitia WhatsApp +260767063077.';
+      const lower = msg.toLowerCase();
+      if (lower.includes('pair')) reply = 'Nenda kwenye ukurasa wa "Ku-Pair", weka namba yako ya WhatsApp ikiwa na code ya nchi, kisha bonyeza Tengeneza Pairing Code.';
+      else if (lower.includes('deploy')) reply = 'Fungua ukurasa wa "Deploy", weka jina la bot (ORBIT-DOOM), namba ya owner, na Session ID yako kisha bonyeza Anza Ku-Deploy.';
+      else if (lower.includes('panel') || lower.includes('bei') || lower.includes('nunua')) reply = 'Nenda kwenye ukurasa wa "Nunua Panel". Tuna vifurushi vya 1GB ($1.5), 3GB ($3.5), na Unlimited ($7.0).';
+      else if (lower.includes('owner') || lower.includes('namba')) reply = 'Namba ya Owner wa ORBIT-DOOM (TIMOTHY45) ni +260767063077.';
+
+      setTimeout(() => {
+        box.innerHTML += `<div class="bg-slate-800/80 p-3 rounded-xl max-w-[85%]"><strong>ORBIT Assistant:</strong> ${reply}</div>`;
+        box.scrollTop = box.scrollHeight;
+      }, 450);
+    }
+
+    // Fireworks Canvas Animation
+    const canvas = document.getElementById('fireworksCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function spawnFirework() {
+      const x = Math.random() * canvas.width;
+      const y = Math.random() * (canvas.height * 0.55);
+      const colors = ['#fbbf24', '#22d3ee', '#f43f5e', '#a855f7', '#34d399'];
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      for (let i = 0; i < 28; i++) {
+        const angle = (Math.PI * 2 * i) / 28;
+        const speed = Math.random() * 2.5 + 1;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          color
+        });
+      }
+    }
+    setInterval(spawnFirework, 2200);
+
+    function animateFireworks() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p, idx) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.02;
+        p.alpha -= 0.015;
+        if (p.alpha <= 0) {
+          particles.splice(idx, 1);
+          return;
+        }
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(animateFireworks);
+    }
+    animateFireworks();
+  </script>
+</body>
+</html>
